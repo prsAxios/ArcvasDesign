@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  /* Dark mode — pure black */
+  --bg: #000000;
+  --panel: #0a0a0a;
+  --panel-2: #141414;
+  --fg: #f0f0f0;
+  --muted: #888888;
+  --border: #222222;
+  --accent: #6366f1;
+  --accent-fg: #ffffff;
+  --danger: #ef4444;
+  --canvas-checker-a: #111111;
+  --canvas-checker-b: #181818;
+}
+
+.light {
+  /* Light mode — pure white */
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f5f5f5;
+  --fg: #0a0a0a;
+  --muted: #666666;
+  --border: #e0e0e0;
+  --accent: #6366f1;
+  --accent-fg: #ffffff;
+  --danger: #dc2626;
+  --canvas-checker-a: #ebebeb;
+  --canvas-checker-b: #e0e0e0;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+.editor-canvas-wrap {
+  background-image: linear-gradient(
+      45deg,
+      var(--canvas-checker-a) 25%,
+      transparent 25%
+    ),
+    linear-gradient(-45deg, var(--canvas-checker-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--canvas-checker-a) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--canvas-checker-a) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  background-color: var(--canvas-checker-b);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
